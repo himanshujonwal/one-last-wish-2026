@@ -1,4 +1,4 @@
-const { getStore } = require('@netlify/blobs');
+const { getStore, connectLambda } = require('@netlify/blobs');
 const crypto = require('crypto');
 
 const MAX_LENGTH = 4000;
@@ -50,7 +50,8 @@ async function saveToSupabase(entry) {
   return true;
 }
 
-async function saveToNetlifyBlobs(entry) {
+async function saveToNetlifyBlobs(event, entry) {
+  connectLambda(event);
   const store = getStore('one-last-wish-2026');
   await store.setJSON(`wish/${entry.created_at}_${entry.id}`, entry);
   return true;
@@ -147,7 +148,7 @@ exports.handler = async (event) => {
     if (process.env.SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
       saved = await saveToSupabase(entry);
     } else {
-      saved = await saveToNetlifyBlobs(entry);
+      saved = await saveToNetlifyBlobs(event, entry);
     }
   } catch (err) {
     console.error('Storage error:', err);

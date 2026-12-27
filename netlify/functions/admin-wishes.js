@@ -1,4 +1,4 @@
-const { getStore } = require('@netlify/blobs');
+const { getStore, connectLambda } = require('@netlify/blobs');
 const crypto = require('crypto');
 
 function json(statusCode, body) {
@@ -69,7 +69,8 @@ async function deleteFromSupabase(id) {
   }
 }
 
-async function listFromBlobs() {
+async function listFromBlobs(event) {
+  connectLambda(event);
   const store = getStore('one-last-wish-2026');
   const { blobs } = await store.list({ prefix: 'wish/' });
   const items = await Promise.all(
@@ -84,7 +85,8 @@ async function listFromBlobs() {
     .map(({ _key, ...rest }) => rest);
 }
 
-async function deleteFromBlobs(id) {
+async function deleteFromBlobs(event, id) {
+  connectLambda(event);
   const store = getStore('one-last-wish-2026');
   const { blobs } = await store.list({ prefix: 'wish/' });
   const match = blobs.find((b) => b.key.endsWith(`_${id}`));
@@ -103,7 +105,7 @@ exports.handler = async (event) => {
 
   try {
     if (event.httpMethod === 'GET') {
-      const wishes = useSupabase ? await listFromSupabase() : await listFromBlobs();
+      const wishes = useSupabase ? await listFromSupabase() : await listFromBlobs(event);
       return json(200, { wishes });
     }
 
@@ -115,7 +117,7 @@ exports.handler = async (event) => {
       if (useSupabase) {
         await deleteFromSupabase(id);
       } else {
-        await deleteFromBlobs(id);
+        await deleteFromBlobs(event, id);
       }
       return json(200, { ok: true });
     }
