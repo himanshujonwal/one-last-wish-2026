@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>One Last Wish of 2026 💗</title>
+  <meta name="description" content="A little question, from the heart, before 2026 becomes a memory." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <!-- Romantic ambient background -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="page-wrapper">
+    <section class="love-card" id="questionCard" aria-labelledby="mainHeading">
+      <!-- Top pill badge -->
+      <div class="badge-pill">
+        <span>A LITTLE QUESTION, FROM THE HEART</span>
+      </div>
+
+      <!-- Glossy tilted heart icon -->
+      <div class="heart-badge" aria-hidden="true">
+        <span class="heart-glyph">♥</span>
+        <span class="heart-shine"></span>
+      </div>
+
+      <!-- Editorial / Handwritten headings -->
+      <h1 class="main-heading" id="mainHeading">
+        Before 2026 becomes a memory<span class="heading-ellipsis">...</span>
+      </h1>
+      <p class="subtitle">
+        There’s just one thing I really want to know. Take your time, and answer honestly.
+        No pressure, just your heart. <span class="inline-heart">💗</span>
+      </p>
+
+      <!-- Divider with tiny sparkle -->
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <span class="ornament-icon">✦</span>
+        <span></span>
+      </div>
+
+      <!-- Main Question -->
+      <h2 class="main-question">
+        “Your last wish of 2026…<br />
+        does it end with <span class="highlight-me">ME</span> or <span class="highlight-without">WITHOUT ME</span>?”
+      </h2>
+
+      <!-- Answer Form -->
+      <form id="wishForm" class="wish-form" novalidate>
+        <div class="textarea-wrapper">
+          <label for="wishInput" class="sr-only">Write your honest answer</label>
+          <textarea
+            id="wishInput"
+            name="answer"
+            rows="5"
+            maxlength="4000"
+            placeholder="Write whatever your heart wants to say..."
+            required
+          ></textarea>
+          <div class="textarea-footer">
+            <span class="helper-text">A few words or a whole paragraph — every honest answer matters.</span>
+            <span class="char-count" id="charCount">0 / 4000</span>
+          </div>
+        </div>
+
+        <p class="error-banner" id="errorBanner" role="alert" hidden></p>
+
+        <button type="submit" class="submit-btn" id="submitBtn">
+          <span class="btn-label">Send Your Answer 💌</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <!-- Privacy reassurance -->
+      <p class="privacy-note">
+        Your answer is completely private — it goes straight to me, and nowhere else.
+      </p>
+
+      <!-- Footer -->
+      <footer class="card-footer">
+        Made with a little love, just for you <span class="sparkle-emoji">✨</span>
+      </footer>
+    </section>
+
+    <!-- Confirmation Card (shown after submission) -->
+    <section class="love-card confirmation-card" id="confirmationCard" hidden aria-live="polite">
+      <div class="heart-badge success-badge" aria-hidden="true">
+        <span class="heart-glyph">💌</span>
+        <span class="heart-shine"></span>
+      </div>
+      <div class="badge-pill">
+        <span>YOUR WISH IS SAFE WITH ME</span>
+      </div>
+      <h2 class="confirmation-heading">Thank you for sharing your heart 💗</h2>
+      <p class="confirmation-text">
+        Your words have been delivered privately to me. No matter what you wrote,
+        thank you for being honest and for being a part of my 2026.
+      </p>
+      <div class="confirmation-quote">
+        “Some moments are worth keeping forever.”
+      </div>
+      <button type="button" class="secondary-btn" id="writeAnotherBtn">
+        Write one more note
+      </button>
+      <footer class="card-footer">
+        Always grateful for you <span class="sparkle-emoji">✨</span>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

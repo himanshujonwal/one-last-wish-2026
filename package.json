@@ -1,0 +1,9 @@
+{
+  "name": "one-last-wish-2026",
+  "version": "1.0.0",
+  "description": "One Last Wish of 2026 - Romantic question page with Netlify Functions, persistent storage, email notifications, and a private admin inbox.",
+  "private": true,
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Private Inbox — One Last Wish of 2026</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+  <div class="floating-layer" id="floatingLayer" aria-hidden="true"></div>
+
+  <main class="page-wrapper admin-wrapper">
+    <!-- Login Card -->
+    <section class="love-card admin-login-card" id="loginCard">
+      <div class="badge-pill">
+        <span>PRIVATE ACCESS ONLY</span>
+      </div>
+      <div class="heart-badge" aria-hidden="true">
+        <span class="heart-glyph">🔐</span>
+        <span class="heart-shine"></span>
+      </div>
+      <h1 class="admin-heading">One Last Wish Inbox</h1>
+      <p class="subtitle">
+        Enter your private password to read the saved responses.
+      </p>
+
+      <form id="loginForm" class="wish-form" novalidate>
+        <div class="input-group">
+          <label for="passwordInput" class="sr-only">Admin Password</label>
+          <input
+            type="password"
+            id="passwordInput"
+            class="password-input"
+            placeholder="Enter admin password..."
+            autocomplete="current-password"
+            required
+          />
+        </div>
+        <p class="error-banner" id="loginError" role="alert" hidden></p>
+        <button type="submit" class="submit-btn" id="loginBtn">
+          <span class="btn-label">Unlock Inbox 💌</span>
+          <span class="btn-loader" aria-hidden="true"></span>
+        </button>
+      </form>
+
+      <a href="index.html" class="back-link">← Back to the question page</a>
+    </section>
+
+    <!-- Inbox Dashboard -->
+    <section class="love-card admin-inbox-card" id="inboxCard" hidden>
+      <div class="inbox-header">
+        <div>
+          <div class="badge-pill inbox-pill">
+            <span>PRIVATE INBOX</span>
+          </div>
+          <h1 class="admin-heading inbox-title">Her Wishes for 2026 💗</h1>
+        </div>
+        <div class="inbox-actions">
+          <button type="button" class="chip-btn" id="refreshBtn">↻ Refresh</button>
+          <button type="button" class="chip-btn chip-danger" id="logoutBtn">Logout</button>
+        </div>
+      </div>
+
+      <div class="stats-bar" id="statsBar">
+        <span id="responseCount">0 responses</span>
+      </div>
+
+      <p class="error-banner" id="inboxError" role="alert" hidden></p>
+
+      <div class="wishes-list" id="wishesList"></div>
+    </section>
+  </main>
+
+  <script src="js/admin.js"></script>
+</body>
+</html>
